@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veriquality 团队统一邮件签名生成器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: #f4f6f9;
+      color: #1a2233;
+      min-height: 100vh;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #161d2d 0%, #242f47 100%);
+      color: #fff;
+      padding: 15px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #c40000;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .topbar-logo {
+      width: 38px; height: 38px; background: #fff; border-radius: 10px;
+      padding: 4px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    }
+    .topbar-logo img { width: 30px; height: 30px; display: block; }
+    .topbar h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
+    .topbar .sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+    .badge {
+      background: rgba(196,0,0,0.18);
+      border: 1px solid rgba(255,110,110,0.55);
+      color: #ffd6d6;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .layout {
+      max-width: 1280px;
+      margin: 22px auto;
+      padding: 0 20px 44px;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 24px rgba(15,23,42,0.06);
+      border: 1px solid #e5e9f0;
+    }
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #c40000;
+      letter-spacing: 0.4px;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-title span.hint {
+      font-weight: 500;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .style-btn {
+      padding: 9px 8px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .style-btn:hover { border-color: #c40000; background: #fff8f8; }
+    .style-btn.active {
+      border-color: #c40000;
+      background: #fff3f3;
+      box-shadow: 0 0 0 3px rgba(196,0,0,0.09);
+    }
+    .style-btn .st-title { font-size: 12.5px; font-weight: 700; color: #1a2233; display: block; }
+    .style-btn .st-desc { font-size: 10.5px; color: #64748b; display: block; margin-top: 2px; }
+    .style-btn.active .st-title { color: #b80000; }
+
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8.5px 11px;
+      border: 1.5px solid #d5dce6;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #fcfdff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #c40000;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(196,0,0,0.09);
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 11px;
+      font-size: 12px;
+      color: #334155;
+    }
+    .toggle-row label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; margin: 0; }
+    .toggle-row input[type="checkbox"] { accent-color: #c40000; width: 15px; height: 15px; cursor: pointer; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+    .chip {
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #d7dfe9;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #c40000; color: #c40000; background: #fff5f5; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #c40000 0%, #990000 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(196,0,0,0.26);
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(196,0,0,0.34); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 9px; }
+    .btn-sec {
+      padding: 9.5px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-sec:hover { border-color: #1a2233; background: #f8fafc; }
+
+    .toast {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+      line-height: 1.5;
+    }
+    .toast.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .toast.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .preview-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #e5e9f0;
+      box-shadow: 0 6px 24px rgba(15,23,42,0.06);
+      overflow: hidden;
+    }
+    .preview-bar {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e5e9f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .preview-bar .lbl { font-size: 13px; font-weight: 700; color: #1a2233; }
+    .mode-switch {
+      display: inline-flex;
+      background: #e9eef5;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: #1a2233; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .mail-mock {
+      padding: 26px 32px 34px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .mail-mock.dark {
+      background: #1c2029;
+      color: #e2e8f0;
+    }
+    .mail-mock-header {
+      border-bottom: 1px solid #edf0f5;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.75;
+    }
+    .mail-mock.dark .mail-mock-header {
+      border-color: #2e3545;
+      color: #94a3b8;
+    }
+    .mail-mock-body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #334155;
+      margin-bottom: 22px;
+    }
+    .mail-mock.dark .mail-mock-body { color: #cbd5e1; }
+
+    .sig-stage {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 1px dashed #d6dde8;
+      background: #ffffff;
+      display: inline-block;
+      min-width: 540px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .mail-mock.dark .sig-stage {
+      background: #232834;
+      border-color: #3c465a;
+    }
+
+    .guide-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .guide-grid { grid-template-columns: 1fr; }
+      .sig-stage { min-width: auto; width: 100%; }
+    }
+    .guide-box {
+      background: #fff;
+      border: 1px solid #e5e9f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.65;
+    }
+    .guide-box strong { display: block; color: #1a2233; font-size: 12.5px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">
+        <img id="topLogo" src="vq_emblem.png" alt="VeriQuality">
+      </div>
+      <div>
+        <h1>Veriquality 团队统一邮件签名生成器</h1>
+        <div class="sub">全员统一全新红标 VI 视觉 · 个人姓名 / 职位 / 联系方式自助替换 · 一键复制粘贴即用</div>
+      </div>
+    </div>
+    <div class="badge">Gmail · Outlook · Foxmail · Apple Mail 通用</div>
+  </div>
+
+  <div class="layout">
+    <!-- Left Editor -->
+    <div class="panel">
+      <div class="section-title">
+        <span>1. 选择公司统一版式</span>
+        <span class="hint">建议全员选定同一款</span>
+      </div>
+      <div class="style-grid">
+        <button type="button" id="btnClassic" class="style-btn active" onclick="selectStyle('classic')">
+          <span class="st-title">A. 经典商务</span>
+          <span class="st-desc">左标右文 · 推荐</span>
+        </button>
+        <button type="button" id="btnCompact" class="style-btn" onclick="selectStyle('compact')">
+          <span class="st-title">B. 极简高管</span>
+          <span class="st-desc">紧凑干练 · 轻便</span>
+        </button>
+        <button type="button" id="btnExecutive" class="style-btn" onclick="selectStyle('executive')">
+          <span class="st-title">C. 旗舰横幅</span>
+          <span class="st-desc">底部服务条 · 大气</span>
+        </button>
+      </div>
+
+      <div class="section-title">
+        <span>2. 填写个人信息（自动保存在本机）</span>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>英文/常用姓名 (Name)</label>
+          <input id="empName" type="text" value="Dave Zeng" placeholder="e.g. Dave Zeng" oninput="render()">
+        </div>
+        <div class="field">
+          <label>职位 (Job Title)</label>
+          <input id="empTitle" type="text" value="Senior Account Manager" placeholder="e.g. QC Inspector / Sales Manager" oninput="render()">
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="chip" onclick="setRole('Senior Account Manager')">Senior Account Manager</button>
+        <button type="button" class="chip" onclick="setRole('Account Manager')">Account Manager</button>
+        <button type="button" class="chip" onclick="setRole('Business Development Manager')">BD Manager</button>
+        <button type="button" class="chip" onclick="setRole('Operations Manager')">Operations Manager</button>
+        <button type="button" class="chip" onclick="setRole('Quality Inspection Coordinator')">QC Coordinator</button>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>工作邮箱 (Email)</label>
+          <input id="empEmail" type="email" value="dave@veriquality.net" placeholder="name@veriquality.net" oninput="render()">
+        </div>
+        <div class="field">
+          <label>手机 / WhatsApp（留空隐藏）</label>
+          <input id="empPhone" type="text" value="+86 138 0000 0000" placeholder="+86 138 xxxx xxxx" oninput="render()">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>微信号 / Skype（选填，留空隐藏）</label>
+          <input id="empWechat" type="text" value="" placeholder="留空不显示" oninput="render()">
+        </div>
+        <div class="field">
+          <label>公司官网 (Website)</label>
+          <input id="empWeb" type="text" value="veriquality.net" placeholder="veriquality.net" oninput="render()">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>服务区域 / 办公地点（选填，留空隐藏）</label>
+        <input id="empLoc" type="text" value="Asia-Wide QC Coverage · China · Vietnam · India" placeholder="e.g. Shenzhen, China · Asia-Wide Coverage" oninput="render()">
+      </div>
+
+      <div class="field">
+        <label>公司统一服务标语（建议全员保持一致）</label>
+        <input id="empServices" type="text" value="Pre-Shipment Inspection · Container Loading · Factory Audit" oninput="render()">
+      </div>
+
+      <div class="toggle-row">
+        <label><input type="checkbox" id="showTrustBar" checked onchange="render()"> 显示底部业务资质信任条</label>
+        <label><input type="checkbox" id="showWhatsappLink" checked onchange="render()"> 手机号关联 WhatsApp</label>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="copySignature()">📋 一键复制邮件签名（粘贴到邮箱设置）</button>
+      <div class="btn-row">
+        <button type="button" class="btn-sec" onclick="copyHtmlCode()">&lt;/&gt; 复制 HTML 源码</button>
+        <button type="button" class="btn-sec" onclick="downloadHtml()">⬇️ 下载签名 .html</button>
+      </div>
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- Right Live Preview -->
+    <div>
+      <div class="preview-card">
+        <div class="preview-bar">
+          <span class="lbl">📬 实时邮件实景预览（客户看到的最终效果）</span>
+          <div class="mode-switch">
+            <button type="button" id="modeLight" class="mode-btn active" onclick="setBgMode('light')">☀️ 白底邮件</button>
+            <button type="button" id="modeDark" class="mode-btn" onclick="setBgMode('dark')">🌙 深色模式</button>
+          </div>
+        </div>
+        <div id="mailMock" class="mail-mock">
+          <div class="mail-mock-header">
+            <strong>To:</strong> Sarah Jenkins &lt;sarah@northwindhome.com&gt;<br>
+            <strong>Subject:</strong> Inspection Report — PO #2026-8841 (PASSED)
+          </div>
+          <div class="mail-mock-body">
+            Hi Sarah,<br><br>
+            Please find attached the completed Pre-Shipment Inspection report for PO #2026-8841. All inspected cartons met your AQL standards and are cleared for container loading.<br><br>
+            Best regards,
+          </div>
+          <div id="sigStage" class="sig-stage"></div>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-box">
+          <strong>Gmail 网页版设置</strong>
+          点右上角齿轮 ⚙️ →「查看所有设置」→ 往下找到「签名」→ 新建签名 → 在输入框里按 <code>Cmd+V</code> / <code>Ctrl+V</code> 粘贴 → 滚到最底点「保存更改」。
+        </div>
+        <div class="guide-box">
+          <strong>Outlook / Foxmail 设置</strong>
+          打开「设置 → 邮件 → 签名」→ 新建签名 → 直接粘贴（<code>Cmd+V</code> / <code>Ctrl+V</code>）即可保留完整表格与高清红标 Logo。
+        </div>
+        <div class="guide-box">
+          <strong>Apple Mail（Mac）设置</strong>
+          偏好设置 → 签名 → 新建签名 → 先取消勾选「始终使用默认字体」→ 粘贴签名即可保持字体与配色一致。
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const PUBLIC_BASE = 'https://davezeng2008.github.io/veriquality-holiday-2026';
+const IS_HOSTED = location.protocol === 'http:' || location.protocol === 'https:';
+let currentStyle = 'classic';
+
+function $(id) { return document.getElementById(id); }
+
+function esc(s) {
+  return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function cleanDigits(s) {
+  return (s || '').replace(/[^0-9]/g, '');
+}
+
+function setRole(role) {
+  $('empTitle').value = role;
+  render();
+}
+
+function selectStyle(style) {
+  currentStyle = style;
+  $('btnClassic').classList.toggle('active', style === 'classic');
+  $('btnCompact').classList.toggle('active', style === 'compact');
+  $('btnExecutive').classList.toggle('active', style === 'executive');
+  try { localStorage.setItem('vq_sig_style_v1', style); } catch (e) {}
+  render();
+}
+
+function setBgMode(mode) {
+  $('mailMock').classList.toggle('dark', mode === 'dark');
+  $('modeLight').classList.toggle('active', mode === 'light');
+  $('modeDark').classList.toggle('active', mode === 'dark');
+}
+
+function saveFields() {
+  const keys = ['empName','empTitle','empEmail','empPhone','empWechat','empWeb','empLoc','empServices'];
+  try {
+    keys.forEach(k => localStorage.setItem('vq_sig_' + k, $(k).value));
+  } catch (e) {}
+}
+
+function buildSignatureHtml(forCopy) {
+  const name = esc($('empName').value.trim() || 'Dave Zeng');
+  const title = esc($('empTitle').value.trim() || 'Senior Account Manager');
+  const emailRaw = $('empEmail').value.trim() || 'dave@veriquality.net';
+  const email = esc(emailRaw);
+  const phoneRaw = $('empPhone').value.trim();
+  const phone = esc(phoneRaw);
+  const phoneDigits = cleanDigits(phoneRaw);
+  const wechat = esc($('empWechat').value.trim());
+  const webRaw = ($('empWeb').value.trim() || 'veriquality.net').replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const web = esc(webRaw);
+  const loc = esc($('empLoc').value.trim());
+  const services = esc($('empServices').value.trim());
+  const showTrust = $('showTrustBar').checked;
+  const waLink = $('showWhatsappLink').checked && phoneDigits.length >= 7;
+
+  const logoSrc = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/vq_emblem.png') : 'vq_emblem.png';
+  const F_SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif";
+
+  const phoneHtml = phone
+    ? (waLink
+        ? `<a href="https://wa.me/${phoneDigits}" style="color:#334155; text-decoration:none;">${phone}</a>`
+        : `<span style="color:#334155;">${phone}</span>`)
+    : '';
+
+  // =========================================================================
+  // STYLE A: Classic Corporate Split (Left Crimson Emblem + Vertical Red Bar)
+  // =========================================================================
+  if (currentStyle === 'classic') {
+    const row1Items = [];
+    if (phone) {
+      row1Items.push(`<span style="color:#c40000; font-weight:700; font-size:11px;">M</span>&nbsp;${phoneHtml}`);
+    }
+    if (email) {
+      row1Items.push(`<span style="color:#c40000; font-weight:700; font-size:11px;">E</span>&nbsp;<a href="mailto:${email}" style="color:#334155; text-decoration:none;">${email}</a>`);
+    }
+    const row2Items = [];
+    if (web) {
+      row2Items.push(`<span style="color:#c40000; font-weight:700; font-size:11px;">W</span>&nbsp;<a href="https://${web}" style="color:#1a2233; font-weight:600; text-decoration:none;">${web}</a>`);
+    }
+    if (wechat) {
+      row2Items.push(`<span style="color:#c40000; font-weight:700; font-size:11px;">ID</span>&nbsp;<span style="color:#334155;">${wechat}</span>`);
+    }
+
+    const trustHtml = (showTrust && services) ? `
+  <tr>
+    <td colspan="3" style="padding-top:11px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#f8f9fb; border-left:3px solid #c40000; border-top:1px solid #eceff4; border-right:1px solid #eceff4; border-bottom:1px solid #eceff4;">
+        <tr>
+          <td style="padding:7px 12px; font-family:${F_SANS}; font-size:11px; line-height:16px; color:#475569;">
+            <strong style="color:#1a2233; letter-spacing:0.2px;">Independent Third-Party QC</strong>
+            <span style="color:#c40000; font-weight:700;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+            <span>${services}</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>` : '';
+
+    return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="520" style="width:520px; max-width:100%; border-collapse:collapse; font-family:${F_SANS};">
+  <tr>
+    <td width="92" align="center" valign="middle" style="width:92px; padding:4px 14px 4px 0; vertical-align:middle;">
+      <a href="https://${web}" style="text-decoration:none; border:0;">
+        <img src="${esc(logoSrc)}" width="72" height="72" alt="VeriQuality" style="display:block; width:72px; height:72px; border:0; outline:none; margin:0 auto 4px auto;">
+      </a>
+      <div style="font-family:${F_SANS}; font-size:9px; font-weight:800; letter-spacing:1.3px; text-transform:uppercase; color:#1a2233; line-height:11px; white-space:nowrap;">VERI<span style="color:#c40000;">QUALITY</span></div>
+    </td>
+    <td width="2" style="width:2px; background-color:#c40000; font-size:0; line-height:0;">&nbsp;</td>
+    <td valign="middle" style="padding:2px 0 2px 16px; vertical-align:middle;">
+      <div style="font-family:${F_SANS}; font-size:17px; font-weight:700; color:#1a2233; line-height:21px; letter-spacing:0.1px;">${name}</div>
+      <div style="font-family:${F_SANS}; font-size:12.5px; line-height:18px; margin-top:2px;">
+        <span style="color:#c40000; font-weight:600;">${title}</span>
+        <span style="color:#cbd5e1;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+        <span style="color:#526075; font-weight:500;">Veriquality Inspection Service</span>
+      </div>
+      <div style="height:8px; line-height:8px; font-size:0;">&nbsp;</div>
+      ${row1Items.length ? `<div style="font-family:${F_SANS}; font-size:12px; line-height:19px; color:#334155;">${row1Items.join('&nbsp;&nbsp;&nbsp;<span style="color:#cbd5e1;">|</span>&nbsp;&nbsp;&nbsp;')}</div>` : ''}
+      ${row2Items.length ? `<div style="font-family:${F_SANS}; font-size:12px; line-height:19px; color:#334155;">${row2Items.join('&nbsp;&nbsp;&nbsp;<span style="color:#cbd5e1;">|</span>&nbsp;&nbsp;&nbsp;')}</div>` : ''}
+      ${loc ? `<div style="font-family:${F_SANS}; font-size:11px; line-height:17px; color:#64748b; margin-top:2px;">${loc}</div>` : ''}
+    </td>
+  </tr>${trustHtml}
+</table>`;
+  }
+
+  // =========================================================================
+  // STYLE B: Minimalist Compact (Super lightweight for reply threads)
+  // =========================================================================
+  if (currentStyle === 'compact') {
+    const parts = [];
+    if (phone) parts.push(phoneHtml);
+    if (email) parts.push(`<a href="mailto:${email}" style="color:#334155; text-decoration:none;">${email}</a>`);
+    if (web) parts.push(`<a href="https://${web}" style="color:#c40000; font-weight:600; text-decoration:none;">${web}</a>`);
+    if (wechat) parts.push(`<span style="color:#475569;">WeChat: ${wechat}</span>`);
+
+    return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="490" style="width:490px; max-width:100%; border-collapse:collapse; font-family:${F_SANS};">
+  <tr>
+    <td width="64" valign="middle" style="width:64px; padding:2px 12px 2px 0; vertical-align:middle;">
+      <a href="https://${web}" style="text-decoration:none; border:0;">
+        <img src="${esc(logoSrc)}" width="54" height="54" alt="VeriQuality" style="display:block; width:54px; height:54px; border:0; outline:none;">
+      </a>
+    </td>
+    <td width="1" style="width:1px; background-color:#dce2ea; font-size:0; line-height:0;">&nbsp;</td>
+    <td valign="middle" style="padding:2px 0 2px 14px; vertical-align:middle;">
+      <div style="font-family:${F_SANS}; font-size:15.5px; line-height:20px; color:#1a2233;">
+        <strong style="font-weight:700; color:#1a2233;">${name}</strong>
+        <span style="color:#c40000; font-weight:700;">&nbsp;&middot;&nbsp;</span>
+        <span style="font-size:12.5px; font-weight:600; color:#526075;">${title}</span>
+      </div>
+      <div style="font-family:${F_SANS}; font-size:12px; font-weight:600; line-height:18px; color:#1a2233; margin-top:2px;">
+        Veriquality Inspection Service${loc ? ` <span style="font-weight:400; color:#64748b;">&mdash; ${loc}</span>` : ''}
+      </div>
+      <div style="font-family:${F_SANS}; font-size:12px; line-height:19px; color:#334155; margin-top:3px;">
+        ${parts.join('&nbsp;&nbsp;<span style="color:#cbd5e1;">|</span>&nbsp;&nbsp;')}
+      </div>
+      ${(showTrust && services) ? `<div style="font-family:${F_SANS}; font-size:10.5px; line-height:16px; color:#7c8798; margin-top:4px; letter-spacing:0.2px;">${services}</div>` : ''}
+    </td>
+  </tr>
+</table>`;
+  }
+
+  // =========================================================================
+  // STYLE C: Executive Banner Flagship (Header + Dark Slate Services Strip)
+  // =========================================================================
+  const contactCells = [];
+  if (phone) contactCells.push(`<span style="color:#c40000; font-weight:700;">M:</span>&nbsp;${phoneHtml}`);
+  if (email) contactCells.push(`<span style="color:#c40000; font-weight:700;">E:</span>&nbsp;<a href="mailto:${email}" style="color:#334155; text-decoration:none;">${email}</a>`);
+  if (web) contactCells.push(`<span style="color:#c40000; font-weight:700;">W:</span>&nbsp;<a href="https://${web}" style="color:#1a2233; font-weight:600; text-decoration:none;">${web}</a>`);
+  if (wechat) contactCells.push(`<span style="color:#c40000; font-weight:700;">ID:</span>&nbsp;<span style="color:#334155;">${wechat}</span>`);
+
+  const footerBar = (showTrust && services) ? `
+  <tr>
+    <td style="padding-top:10px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#1a2233; border-radius:4px;">
+        <tr>
+          <td style="padding:7px 14px; font-family:${F_SANS}; font-size:11px; line-height:16px; color:#e2e8f0;">
+            <span style="color:#ff5252; font-weight:700;">&#10003;</span>&nbsp;&nbsp;${services}
+          </td>
+          <td align="right" style="padding:7px 14px; font-family:${F_SANS}; font-size:11px; line-height:16px; white-space:nowrap;">
+            <a href="https://${web}" style="color:#ffffff; font-weight:700; text-decoration:none; border-bottom:1px solid #ff5252;">veriquality.net &rarr;</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>` : '';
+
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="530" style="width:530px; max-width:100%; border-collapse:collapse; font-family:${F_SANS};">
+  <tr>
+    <td style="padding-bottom:9px; border-bottom:2px solid #c40000;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td width="58" valign="middle" style="width:58px; padding-right:12px;">
+            <a href="https://${web}" style="text-decoration:none; border:0;">
+              <img src="${esc(logoSrc)}" width="50" height="50" alt="VeriQuality" style="display:block; width:50px; height:50px; border:0; outline:none;">
+            </a>
+          </td>
+          <td valign="middle">
+            <div style="font-family:${F_SANS}; font-size:17px; font-weight:700; color:#1a2233; line-height:21px;">${name}</div>
+            <div style="font-family:${F_SANS}; font-size:12.5px; font-weight:600; color:#c40000; line-height:17px; margin-top:2px;">${title}</div>
+          </td>
+          <td align="right" valign="middle" style="text-align:right; white-space:nowrap;">
+            <div style="font-family:${F_SANS}; font-size:14px; font-weight:800; letter-spacing:1.1px; color:#1a2233; line-height:17px;">VERI<span style="color:#c40000;">QUALITY</span></div>
+            <div style="font-family:${F_SANS}; font-size:9.5px; font-weight:600; letter-spacing:1.8px; text-transform:uppercase; color:#64748b; line-height:13px; margin-top:2px;">Inspection Service</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding-top:9px; font-family:${F_SANS}; font-size:12px; line-height:19px; color:#334155;">
+      <div>${contactCells.join('&nbsp;&nbsp;&nbsp;<span style="color:#cbd5e1;">|</span>&nbsp;&nbsp;&nbsp;')}</div>
+      ${loc ? `<div style="font-size:11px; color:#64748b; margin-top:2px;">${loc}</div>` : ''}
+    </td>
+  </tr>${footerBar}
+</table>`;
+}
+
+function buildPlainText() {
+  const name = $('empName').value.trim() || 'Dave Zeng';
+  const title = $('empTitle').value.trim() || 'Senior Account Manager';
+  const email = $('empEmail').value.trim() || 'dave@veriquality.net';
+  const phone = $('empPhone').value.trim();
+  const web = ($('empWeb').value.trim() || 'veriquality.net').replace(/^https?:\/\//i, '');
+  const loc = $('empLoc').value.trim();
+  return [
+    `${name} | ${title}`,
+    'Veriquality Inspection Service',
+    [phone, email, `https://${web}`].filter(Boolean).join(' | '),
+    loc
+  ].filter(Boolean).join('\n');
+}
+
+function render() {
+  saveFields();
+  $('sigStage').innerHTML = buildSignatureHtml(false);
+}
+
+function showToast(msg, ok) {
+  const t = $('toast');
+  t.className = 'toast ' + (ok ? 'ok' : 'err');
+  t.innerHTML = msg;
+}
+
+async function copySignature() {
+  const html = buildSignatureHtml(true);
+  const plain = buildPlainText();
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })
+      ]);
+      showToast('✅ 签名已复制！直接打开 Gmail / Outlook / Foxmail 签名设置，按 <strong>Cmd+V</strong>（Windows 按 <strong>Ctrl+V</strong>）粘贴即可。', true);
+      return;
+    }
+  } catch (e) {}
+
+  // Fallback selection copy
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed; left:-9999px; top:0; background:#fff;';
+  box.innerHTML = html;
+  document.body.appendChild(box);
+  const range = document.createRange();
+  range.selectNodeContents(box);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  sel.removeAllRanges();
+  document.body.removeChild(box);
+  if (ok) {
+    showToast('✅ 签名已复制！请到邮箱签名设置中按 <strong>Cmd+V / Ctrl+V</strong> 粘贴。', true);
+  } else {
+    showToast('⚠️ 浏览器限制了自动复制，请点右侧「复制 HTML 源码」或直接拖选预览框内容复制。', false);
+  }
+}
+
+async function copyHtmlCode() {
+  const html = buildSignatureHtml(true);
+  try {
+    await navigator.clipboard.writeText(html);
+    showToast('✅ HTML 源码已复制（适用于支持粘贴 HTML 代码的邮箱客户端）。', true);
+  } catch (e) {
+    showToast('⚠️ 复制失败，请点击「下载签名 .html」文件。', false);
+  }
+}
+
+function downloadHtml() {
+  const name = ($('empName').value.trim() || 'veriquality').replace(/[^a-zA-Z0-9_-]+/g, '_');
+  const full = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Veriquality Signature - ${esc(name)}</title></head><body style="margin:20px;background:#fff;">${buildSignatureHtml(true)}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([full], { type: 'text/html;charset=utf-8' }));
+  a.download = `Veriquality_Signature_${name}.html`;
+  a.click();
+  showToast('✅ 已下载独立签名文件 <strong>Veriquality_Signature_' + esc(name) + '.html</strong>，双击打开全选复制即可粘贴到任何邮箱。', true);
+}
+
+// Restore saved state on load
+(function init() {
+  $('topLogo').src = IS_HOSTED ? (PUBLIC_BASE + '/vq_emblem.png') : 'vq_emblem.png';
+  try {
+    const st = localStorage.getItem('vq_sig_style_v1');
+    if (st && ['classic','compact','executive'].includes(st)) currentStyle = st;
+    ['empName','empTitle','empEmail','empPhone','empWechat','empWeb','empLoc','empServices'].forEach(k => {
+      const v = localStorage.getItem('vq_sig_' + k);
+      if (v !== null) $(k).value = v;
+    });
+  } catch (e) {}
+  selectStyle(currentStyle);
+})();
+</script>
+</body>
+</html>
