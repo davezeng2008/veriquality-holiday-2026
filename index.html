@@ -31,15 +31,16 @@
       font-size: 12px; font-weight: 700; color: #004098; text-transform: uppercase;
       letter-spacing: 0.8px; margin: 0 0 9px 0; padding-bottom: 5px; border-bottom: 1px solid #eef2f6;
     }
-    .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 13px; }
+    .style-grid { display: grid; grid-template-columns: 1fr; gap: 7px; margin-bottom: 13px; }
     .style-btn {
-      padding: 9px 10px; border-radius: 9px; border: 2px solid #dce4f0; background: #f8fafc;
+      padding: 8.5px 11px; border-radius: 9px; border: 2px solid #dce4f0; background: #f8fafc;
       text-align: left; cursor: pointer; transition: all 0.15s;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .style-btn:hover { border-color: #93b4e8; }
     .style-btn.active { border-color: #004098; background: #eef4fc; box-shadow: 0 2px 8px rgba(0,64,152,0.12); }
-    .style-btn .st-title { font-size: 12.5px; font-weight: 700; color: #0f172a; display: block; }
-    .style-btn .st-desc { font-size: 11px; color: #64748b; display: block; margin-top: 2px; }
+    .style-btn .st-title { font-size: 12.5px; font-weight: 700; color: #0f172a; }
+    .style-btn .st-desc { font-size: 11px; color: #64748b; white-space: nowrap; }
     .seg-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
       background: #f1f5f9; padding: 4px; border-radius: 9px;
@@ -117,15 +118,19 @@
 
   <div class="layout">
     <div class="panel">
-      <div class="section-title">1. 选择贺卡款式</div>
+      <div class="section-title">1. 选择贺卡款式（3 款大片自由切换）</div>
       <div class="style-grid">
-        <button type="button" id="btnStory" class="style-btn active" onclick="selectStyle('story')">
-          <span class="st-title">🛷 全宽大片 · 验雪橇出发</span>
-          <span class="st-desc">960px超清 · 检验→PASS→起飞</span>
+        <button type="button" id="btnOnsite" class="style-btn active" onclick="selectStyle('onsite')">
+          <span class="st-title">🎅 圣诞老人驻厂验货 → 送礼出发</span>
+          <span class="st-desc">新款 · 穿VQ马甲</span>
+        </button>
+        <button type="button" id="btnStory" class="style-btn" onclick="selectStyle('story')">
+          <span class="st-title">🛷 雪夜验雪橇 → PASS → 起飞</span>
+          <span class="st-desc">全宽大片 · 铅封</span>
         </button>
         <button type="button" id="btnSanta" class="style-btn" onclick="selectStyle('santa')">
           <span class="st-title">🏭 圣诞老人 · 质检流水线</span>
-          <span class="st-desc">双栏工坊 · 传送带实时扫描</span>
+          <span class="st-desc">双栏工坊 · 扫描</span>
         </button>
       </div>
 
@@ -212,12 +217,12 @@ const PUBLIC_BASE = IS_HOSTED
   ? (location.origin + location.pathname.replace(/\/[^\/]*$/, ''))
   : 'https://davezeng2008.github.io/veriquality-holiday-2026';
 
-let currentStyle = 'story';
+let currentStyle = 'onsite';
 let clientType = 'existing'; // 'existing' | 'prospect'
 
 window.addEventListener('DOMContentLoaded', () => {
-  const savedStyle = localStorage.getItem('vq_xmas_style_v3');
-  if (savedStyle === 'story' || savedStyle === 'santa') currentStyle = savedStyle;
+  const savedStyle = localStorage.getItem('vq_xmas_style_v4');
+  if (savedStyle === 'onsite' || savedStyle === 'story' || savedStyle === 'santa') currentStyle = savedStyle;
   ['senderName', 'senderTitle'].forEach(k => {
     const v = localStorage.getItem('vq_xmas_' + k);
     if (v) $(k).value = v;
@@ -234,7 +239,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
 function selectStyle(key) {
   currentStyle = key;
-  localStorage.setItem('vq_xmas_style_v3', key);
+  localStorage.setItem('vq_xmas_style_v4', key);
+  $('btnOnsite').classList.toggle('active', key === 'onsite');
   $('btnStory').classList.toggle('active', key === 'story');
   $('btnSanta').classList.toggle('active', key === 'santa');
   render();
@@ -296,8 +302,17 @@ function buildInnerCard(forCopy) {
   const plHtml = pl ? ' ' + pl : '';
   const openingHtml = getOpeningHtml(co, plHtml);
 
-  if (currentStyle === 'story') {
-    const gifSrc = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/veriquality_xmas2026_story.gif') : 'veriquality_xmas2026_story.gif';
+  if (currentStyle === 'onsite' || currentStyle === 'story') {
+    const isOnsite = currentStyle === 'onsite';
+    const gifFile = isOnsite ? 'veriquality_xmas2026_onsite.gif' : 'veriquality_xmas2026_story.gif';
+    const gifSrc = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/' + gifFile) : gifFile;
+    const altTxt = isOnsite
+      ? 'Santa On-Site QC Inspector at Veriquality -> Shift Complete -> Off to Deliver Your Gifts!'
+      : 'Santa Inspecting the Sleigh -> Pre-Sleigh Inspection Passed -> Cleared for Takeoff! Merry Christmas from Veriquality';
+    const ribbonLine = isOnsite
+      ? 'On-site for quality. On time for Christmas. Wishing you a flawless 2027!'
+      : 'Pre-sleigh inspection passed &mdash; wishing you a joyful 2027.';
+    const ribbonFontSize = isOnsite ? '14px' : '15.5px';
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3ede3;">
   <tr>
     <td align="center" style="padding:12px 10px;">
@@ -314,14 +329,14 @@ function buildInnerCard(forCopy) {
         </tr>
         <tr>
           <td align="center" style="padding:0; background-color:#09172e;">
-            <img class="hero-img" src="${esc(gifSrc)}" width="700" height="364" alt="Santa Inspecting the Sleigh -> Pre-Sleigh Inspection Passed -> Cleared for Takeoff! Merry Christmas from Veriquality" style="display:block; width:700px; max-width:100%; height:auto; border:0; outline:none; text-decoration:none;">
+            <img class="hero-img" src="${esc(gifSrc)}" width="700" height="364" alt="${esc(altTxt)}" style="display:block; width:700px; max-width:100%; height:auto; border:0; outline:none; text-decoration:none;">
           </td>
         </tr>
         <tr>
-          <td class="px" align="center" style="padding:11px 24px; background-color:#fdf3e1; border-top:2px solid #cfa24f; border-bottom:1px solid #eedcb9;">
-            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:26px; line-height:28px; font-style:italic; font-weight:700; color:#b51f24; letter-spacing:0.3px; vertical-align:middle;">Merry Christmas</span>
-            <span style="font-family:Georgia,serif; font-size:13px; color:#c89238; vertical-align:middle;">&nbsp;&nbsp;&#10022;&nbsp;&nbsp;</span>
-            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:15.5px; line-height:22px; font-style:italic; font-weight:400; color:#5a3921; vertical-align:middle;">Pre-sleigh inspection passed &mdash; wishing you a joyful 2027.</span>
+          <td class="px" align="center" style="padding:11px 20px; background-color:#fdf3e1; border-top:2px solid #cfa24f; border-bottom:1px solid #eedcb9;">
+            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:24px; line-height:26px; font-style:italic; font-weight:700; color:#b51f24; letter-spacing:0.2px; vertical-align:middle;">Merry Christmas</span>
+            <span style="font-family:Georgia,serif; font-size:12px; color:#c89238; vertical-align:middle;">&nbsp;&nbsp;&#10022;&nbsp;&nbsp;</span>
+            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:${ribbonFontSize}; line-height:21px; font-style:italic; font-weight:400; color:#5a3921; vertical-align:middle;">${ribbonLine}</span>
           </td>
         </tr>
         <tr>
