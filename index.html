@@ -20,7 +20,7 @@
     .badge { background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
     .layout {
       max-width: 1240px; margin: 18px auto; padding: 0 20px 36px 20px;
-      display: grid; grid-template-columns: 385px 1fr; gap: 22px; align-items: start;
+      display: grid; grid-template-columns: 395px 1fr; gap: 22px; align-items: start;
     }
     @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
     .panel {
@@ -29,34 +29,47 @@
     }
     .section-title {
       font-size: 12px; font-weight: 700; color: #004098; text-transform: uppercase;
-      letter-spacing: 0.8px; margin: 0 0 10px 0; padding-bottom: 6px; border-bottom: 1px solid #eef2f6;
+      letter-spacing: 0.8px; margin: 0 0 9px 0; padding-bottom: 5px; border-bottom: 1px solid #eef2f6;
     }
-    .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .style-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 13px; }
     .style-btn {
-      padding: 10px 10px; border-radius: 9px; border: 2px solid #dce4f0; background: #f8fafc;
+      padding: 9px 10px; border-radius: 9px; border: 2px solid #dce4f0; background: #f8fafc;
       text-align: left; cursor: pointer; transition: all 0.15s;
     }
     .style-btn:hover { border-color: #93b4e8; }
     .style-btn.active { border-color: #004098; background: #eef4fc; box-shadow: 0 2px 8px rgba(0,64,152,0.12); }
-    .style-btn .st-title { font-size: 13px; font-weight: 700; color: #0f172a; display: block; }
+    .style-btn .st-title { font-size: 12.5px; font-weight: 700; color: #0f172a; display: block; }
     .style-btn .st-desc { font-size: 11px; color: #64748b; display: block; margin-top: 2px; }
-    .field { margin-bottom: 11px; }
+    .seg-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
+      background: #f1f5f9; padding: 4px; border-radius: 9px;
+    }
+    .seg-btn {
+      padding: 7px 8px; border: none; border-radius: 7px; background: transparent;
+      font-size: 12.5px; font-weight: 600; color: #475569; cursor: pointer; transition: all 0.15s;
+    }
+    .seg-btn.active { background: #fff; color: #004098; box-shadow: 0 1px 4px rgba(15,23,42,0.12); }
+    .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 4px; }
     .field input, .field textarea {
-      width: 100%; padding: 8.5px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
       font-size: 13.5px; font-family: inherit;
     }
     .field input:focus, .field textarea:focus { outline: none; border-color: #004098; box-shadow: 0 0 0 3px rgba(0,64,152,0.1); }
     .field textarea { resize: vertical; min-height: 58px; }
-    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .preset-group-label { font-size: 11px; font-weight: 600; color: #64748b; margin: 7px 0 4px 0; }
+    .presets { display: flex; flex-wrap: wrap; gap: 5px; }
     .preset-btn {
       font-size: 11.5px; padding: 4px 8px; border-radius: 6px; border: 1px solid #d7e2f1;
-      background: #f5f8fd; color: #004098; cursor: pointer;
+      background: #f5f8fd; color: #004098; cursor: pointer; transition: all 0.12s;
     }
     .preset-btn:hover { background: #e6effb; }
+    .preset-btn.prospect { border-color: #e6d5b5; background: #fdf8ee; color: #8a5a14; }
+    .preset-btn.prospect:hover { background: #f8ecd4; }
+    .preset-btn.clear { border-color: #e2e8f0; background: #f8fafc; color: #64748b; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn-primary {
-      width: 100%; padding: 13px 16px; border: none; border-radius: 9px;
+      width: 100%; padding: 12.5px 16px; border: none; border-radius: 9px;
       background: linear-gradient(135deg, #004098, #0b57c2); color: #fff;
       font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px;
       box-shadow: 0 4px 12px rgba(0,64,152,0.28);
@@ -73,7 +86,7 @@
       background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; display: none;
     }
     .steps {
-      margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f8fafc;
+      margin-top: 11px; padding: 10px 12px; border-radius: 8px; background: #f8fafc;
       font-size: 12px; line-height: 1.65; color: #475569;
     }
     .steps b { color: #0f172a; }
@@ -97,7 +110,7 @@
   <div class="topbar">
     <div>
       <h1>🎄 Veriquality 2026 圣诞贺卡 · 团队一键发件助手</h1>
-      <div class="sub">全宽大片三幕剧情动图（验雪橇 → PASS → 起飞）+ 100% 矢量超清排版 · 填好客户名一键复制发件</div>
+      <div class="sub">全宽大片三幕剧情动图（验雪橇 → PASS → 起飞）+ 支持老客户 / 潜在客户智能切换话术</div>
     </div>
     <div class="badge">单屏免翻页 · 全团队通用</div>
   </div>
@@ -108,7 +121,7 @@
       <div class="style-grid">
         <button type="button" id="btnStory" class="style-btn active" onclick="selectStyle('story')">
           <span class="st-title">🛷 全宽大片 · 验雪橇出发</span>
-          <span class="st-desc">700px大图 · 检验→PASS→起飞</span>
+          <span class="st-desc">960px超清 · 检验→PASS→起飞</span>
         </button>
         <button type="button" id="btnSanta" class="style-btn" onclick="selectStyle('santa')">
           <span class="st-title">🏭 圣诞老人 · 质检流水线</span>
@@ -116,7 +129,12 @@
         </button>
       </div>
 
-      <div class="section-title">2. 客户信息（每位客户只需改这里）</div>
+      <div class="section-title">2. 客户类型与信息（自动适配开场白）</div>
+      <div class="seg-tabs">
+        <button type="button" id="tabExisting" class="seg-btn active" onclick="selectClientType('existing', true)">🤝 老客户（已合作）</button>
+        <button type="button" id="tabProspect" class="seg-btn" onclick="selectClientType('prospect', true)">✨ 潜在客户（未下单/新联系）</button>
+      </div>
+
       <div class="row2">
         <div class="field">
           <label>客户名 (First Name)</label>
@@ -129,17 +147,28 @@
       </div>
 
       <div class="field">
-        <label>专属一句话（选填，留空自动隐藏）</label>
-        <textarea id="personalLine" placeholder="写一句和这位客户今年合作的具体细节...">Working alongside you on the Q4 shipments from Ningbo was a real highlight of our year.</textarea>
+        <label>专属一句话（可点下方快捷话术，也可自由修改）</label>
+        <textarea id="personalLine" placeholder="写一句给这位客户的话（留空则自动隐藏）...">Working alongside you on the Q4 shipments from Ningbo was a real highlight of our year.</textarea>
+
+        <div class="preset-group-label">🤝 老客户常用：</div>
         <div class="presets">
-          <button type="button" class="preset-btn" onclick="setPreset('Working alongside you on your Q4 shipments was a real highlight of our year.')">Q4 出货顺畅</button>
-          <button type="button" class="preset-btn" onclick="setPreset('It has been a real pleasure supporting your team across every inspection this year.')">通用老客户</button>
-          <button type="button" class="preset-btn" onclick="setPreset('We truly appreciate your continued partnership and look forward to supporting even more shipments together next year.')">感谢长期合作</button>
-          <button type="button" class="preset-btn" onclick="setPreset('')">清空不写</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('existing','Working alongside you on your Q4 shipments was a real highlight of our year.')">Q4 出货顺畅</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('existing','It has been a real pleasure supporting your team across every inspection this year.')">通用老客户</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('existing','We truly appreciate your continued partnership and look forward to supporting even more shipments together next year.')">感谢长期合作</button>
+          <button type="button" class="preset-btn" onclick="applyPreset('existing','It was wonderful working with you previously, and whenever your next Asia shipment is ready, our inspectors are always here for you.')">老客户回访</button>
+        </div>
+
+        <div class="preset-group-label">✨ 潜在客户常用（点击自动切为潜在客户开场白，不突兀）：</div>
+        <div class="presets">
+          <button type="button" class="preset-btn prospect" onclick="applyPreset('prospect','We hope 2026 has been a rewarding year for your business, and we look forward to staying in touch in 2027.')">潜在客户·温和祝福</button>
+          <button type="button" class="preset-btn prospect" onclick="applyPreset('prospect','It was a pleasure connecting with you this year — whenever you need an independent pair of eyes on your Asia shipments in 2027, we would be glad to help.')">曾询价/沟通过</button>
+          <button type="button" class="preset-btn prospect" onclick="applyPreset('prospect','It was great meeting you this year, and we wish your team smooth, worry-free sourcing in the year ahead.')">展会/领英认识</button>
+          <button type="button" class="preset-btn prospect" onclick="applyPreset('prospect','As you plan your 2027 supply chain, please keep us in mind whenever you need reliable pre-shipment inspection or factory audits in Asia.')">轻提验货支持</button>
+          <button type="button" class="preset-btn clear" onclick="setPreset('')">清空不写</button>
         </div>
       </div>
 
-      <div class="section-title" style="margin-top:14px;">3. 发件人信息（自动记住，同事只需改一次）</div>
+      <div class="section-title" style="margin-top:12px;">3. 发件人信息（自动记住，同事只需改一次）</div>
       <div class="row2">
         <div class="field">
           <label>你的英文名</label>
@@ -161,7 +190,7 @@
 
       <div class="steps">
         <b>同事 3 步发件指南：</b><br>
-        ① 选好款式，填入客户名、公司名（和自己的名字/职位）<br>
+        ① 选好<b>老客户 / 潜在客户</b>（系统自动切换对应开场白），填入客户名、公司名<br>
         ② 点上方蓝色按钮<b>「一键复制整封邮件」</b><br>
         ③ 打开 Gmail / Outlook 新建邮件，标题填 <code>Season's greetings from Veriquality</code>，正文按 <b>Cmd+V（或 Ctrl+V）</b> 粘贴即发送！
       </div>
@@ -169,7 +198,7 @@
 
     <div class="preview-wrap">
       <div class="preview-header">
-        <span>实时预览（全宽圣诞大片 + 矢量超清字体，一屏看完）</span>
+        <span>实时预览（960px超清全宽大片 + 矢量温暖字体，一屏看完）</span>
         <span class="subject-pill">标题：Season's greetings from Veriquality</span>
       </div>
       <div id="previewMount"></div>
@@ -184,6 +213,7 @@ const PUBLIC_BASE = IS_HOSTED
   : 'https://davezeng2008.github.io/veriquality-holiday-2026';
 
 let currentStyle = 'story';
+let clientType = 'existing'; // 'existing' | 'prospect'
 
 window.addEventListener('DOMContentLoaded', () => {
   const savedStyle = localStorage.getItem('vq_xmas_style_v3');
@@ -199,6 +229,7 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   });
   selectStyle(currentStyle);
+  selectClientType('existing', false);
 });
 
 function selectStyle(key) {
@@ -209,13 +240,50 @@ function selectStyle(key) {
   render();
 }
 
-function esc(s) {
-  return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function selectClientType(type, updateDefaultLine) {
+  clientType = type;
+  $('tabExisting').classList.toggle('active', type === 'existing');
+  $('tabProspect').classList.toggle('active', type === 'prospect');
+  if (updateDefaultLine) {
+    if (type === 'prospect') {
+      $('personalLine').value = 'It was a pleasure connecting with you this year — whenever you need an independent pair of eyes on your Asia shipments in 2027, we would be glad to help.';
+    } else {
+      $('personalLine').value = 'It has been a real pleasure supporting your team across every inspection this year.';
+    }
+  }
+  render();
+}
+
+function applyPreset(type, txt) {
+  clientType = type;
+  $('tabExisting').classList.toggle('active', type === 'existing');
+  $('tabProspect').classList.toggle('active', type === 'prospect');
+  $('personalLine').value = txt;
+  render();
 }
 
 function setPreset(txt) {
   $('personalLine').value = txt;
   render();
+}
+
+function esc(s) {
+  return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function getOpeningHtml(co, plHtml) {
+  if (clientType === 'prospect') {
+    return `Sending warm holiday wishes from all of us at Veriquality to you and the team at <strong style="color:#004098; font-weight:600;">${co}</strong>.${plHtml}`;
+  }
+  return `Thank you and the team at <strong style="color:#004098; font-weight:600;">${co}</strong> for trusting Veriquality with your quality control throughout 2026.${plHtml}`;
+}
+
+function getOpeningPlain(co, pl) {
+  const extra = pl ? ' ' + pl : '';
+  if (clientType === 'prospect') {
+    return `Sending warm holiday wishes from all of us at Veriquality to you and the team at ${co}.${extra}`;
+  }
+  return `Thank you and the team at ${co} for trusting Veriquality with your quality control throughout 2026.${extra}`;
 }
 
 function buildInnerCard(forCopy) {
@@ -226,6 +294,7 @@ function buildInnerCard(forCopy) {
   const st = esc($('senderTitle').value.trim() || 'Senior Account Manager');
   const logoSrc = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/logo.png') : 'logo.png';
   const plHtml = pl ? ' ' + pl : '';
+  const openingHtml = getOpeningHtml(co, plHtml);
 
   if (currentStyle === 'story') {
     const gifSrc = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/veriquality_xmas2026_story.gif') : 'veriquality_xmas2026_story.gif';
@@ -258,7 +327,7 @@ function buildInnerCard(forCopy) {
         <tr>
           <td class="px" style="padding:14px 40px 10px 40px; font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif; font-size:15.5px; line-height:23px; color:#232a35;">
             <p style="margin:0 0 8px 0; font-style:italic; font-weight:600; font-size:17px; color:#004098;">Dear ${fn},</p>
-            <p style="margin:0 0 8px 0;">Thank you and the team at <strong style="color:#004098; font-weight:600;">${co}</strong> for trusting Veriquality with your quality control throughout 2026.${plHtml}</p>
+            <p style="margin:0 0 8px 0;">${openingHtml}</p>
             <p style="margin:0;">Wishing you a joyful Christmas, well-deserved rest with loved ones, and a healthy, prosperous 2027.</p>
           </td>
         </tr>
@@ -301,7 +370,7 @@ function buildInnerCard(forCopy) {
               <tr>
                 <td class="hero-col hero-left" width="304" align="center" valign="middle" style="width:304px; background-color:#f2ebe0; padding:10px 14px 10px 18px;">
                   <p style="margin:0 0 7px 0; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:10px; font-weight:600; letter-spacing:3.2px; text-transform:uppercase; color:#8a6424;">Season&rsquo;s Greetings</p>
-                  <p style="margin:0 0 11px 0; font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif; font-size:32px; line-height:36px; font-weight:600; color:#961720; letter-spacing:-0.3px; white-space:nowrap;">Merry Christmas</p>
+                  <p style="margin:0 0 11px 0; font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:32px; line-height:36px; font-style:italic; font-weight:700; color:#b51f24; letter-spacing:-0.2px; white-space:nowrap;">Merry Christmas</p>
                   <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 12px auto;">
                     <tr>
                       <td style="width:44px;"><div style="height:1px; line-height:1px; font-size:0; background-color:#b89450;">&nbsp;</div></td>
@@ -309,7 +378,7 @@ function buildInnerCard(forCopy) {
                       <td style="width:44px;"><div style="height:1px; line-height:1px; font-size:0; background-color:#b89450;">&nbsp;</div></td>
                     </tr>
                   </table>
-                  <p style="margin:0 0 12px 0; font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif; font-size:16px; line-height:22.5px; font-style:italic; font-weight:600; color:#102a4e;">Santa makes the list.<br>We inspect every gift.</p>
+                  <p style="margin:0 0 12px 0; font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:16px; line-height:22.5px; font-style:italic; font-weight:400; color:#5a3921;">Santa makes the list.<br>We inspect every gift.</p>
                   <p style="margin:0 0 20px 0; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:9px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#8a6424; white-space:nowrap;">&amp; A Prosperous, Worry-Free 2027</p>
                   <img src="${esc(logoSrc)}" width="136" height="34" alt="Veriquality" style="display:block; margin:0 auto 6px auto; width:136px; height:auto; border:0; outline:none;">
                   <p style="margin:0; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:8.5px; font-weight:600; letter-spacing:2.6px; text-transform:uppercase; color:#8a6424;">veriquality.net</p>
@@ -325,7 +394,7 @@ function buildInnerCard(forCopy) {
         <tr>
           <td class="px" style="padding:20px 44px 14px 44px; font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif; font-size:16.5px; line-height:25px; color:#232a35;">
             <p style="margin:0 0 10px 0; font-style:italic; font-weight:600; font-size:18px; color:#004098;">Dear ${fn},</p>
-            <p style="margin:0 0 10px 0;">Thank you and the team at <strong style="color:#004098; font-weight:600;">${co}</strong> for trusting Veriquality with your quality control throughout 2026.${plHtml}</p>
+            <p style="margin:0 0 10px 0;">${openingHtml}</p>
             <p style="margin:0;">Wishing you a joyful Christmas, well-deserved rest with loved ones, and a healthy, prosperous 2027.</p>
           </td>
         </tr>
@@ -362,7 +431,7 @@ function buildPlainText() {
   const pl = $('personalLine').value.trim();
   const sn = $('senderName').value.trim() || 'Dave Zeng';
   const st = $('senderTitle').value.trim() || 'Senior Account Manager';
-  return `Dear ${fn},\n\nThank you and the team at ${co} for trusting Veriquality with your quality control throughout 2026.${pl ? ' ' + pl : ''}\n\nWishing you a joyful Christmas, well-deserved rest with loved ones, and a healthy, prosperous 2027.\n\nWith warmest wishes,\n${sn} · ${st}\nVeriquality Inspection Service · https://veriquality.net`;
+  return `Dear ${fn},\n\n${getOpeningPlain(co, pl)}\n\nWishing you a joyful Christmas, well-deserved rest with loved ones, and a healthy, prosperous 2027.\n\nWith warmest wishes,\n${sn} · ${st}\nVeriquality Inspection Service · https://veriquality.net`;
 }
 
 function render() {
