@@ -312,7 +312,7 @@ function buildInnerCard(forCopy) {
     const ribbonLine = isOnsite
       ? 'On-site for quality. On time for Christmas. Wishing you a flawless 2027!'
       : 'Pre-sleigh inspection passed &mdash; wishing you a joyful 2027.';
-    const ribbonFontSize = isOnsite ? '14px' : '15.5px';
+    const ribbonFontSize = isOnsite ? '13.5px' : '15px';
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3ede3;">
   <tr>
     <td align="center" style="padding:12px 10px;">
@@ -333,10 +333,10 @@ function buildInnerCard(forCopy) {
           </td>
         </tr>
         <tr>
-          <td class="px" align="center" style="padding:11px 20px; background-color:#fdf3e1; border-top:2px solid #cfa24f; border-bottom:1px solid #eedcb9;">
-            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:24px; line-height:26px; font-style:italic; font-weight:700; color:#b51f24; letter-spacing:0.2px; vertical-align:middle;">Merry Christmas</span>
-            <span style="font-family:Georgia,serif; font-size:12px; color:#c89238; vertical-align:middle;">&nbsp;&nbsp;&#10022;&nbsp;&nbsp;</span>
-            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:${ribbonFontSize}; line-height:21px; font-style:italic; font-weight:400; color:#5a3921; vertical-align:middle;">${ribbonLine}</span>
+          <td class="px" align="center" style="padding:12px 14px; background-color:#fdf3e1; border-top:2px solid #cfa24f; border-bottom:1px solid #eedcb9;">
+            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:24px; line-height:26px; font-style:italic; font-weight:700; color:#b51f24; letter-spacing:0.2px; text-shadow:0 0 0.5px rgba(181,31,36,0.38); vertical-align:middle;"><strong>Merry Christmas</strong></span>
+            <span style="font-family:Georgia,serif; font-size:12.5px; font-weight:700; color:#c89238; vertical-align:middle;">&nbsp;&nbsp;&#10022;&nbsp;&nbsp;</span>
+            <span style="font-family:'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif; font-size:${ribbonFontSize}; line-height:21px; font-style:italic; font-weight:700; color:#472a15; text-shadow:0 0 0.4px rgba(71,42,21,0.32); vertical-align:middle;"><strong>${ribbonLine}</strong></span>
           </td>
         </tr>
         <tr>
