@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veriquality 2026 圣诞贺卡 · 团队一键发件助手</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: #f0ece4; color: #1e293b; min-height: 100vh;
+    }
+    .topbar {
+      background: #004098; color: #fff; padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .topbar h1 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: 0.3px; }
+    .topbar .sub { font-size: 12px; color: #cbdcf5; margin-top: 2px; }
+    .badge { background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+    .layout {
+      max-width: 1220px; margin: 22px auto; padding: 0 20px 36px 20px;
+      display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start;
+    }
+    @media (max-width: 1060px) { .layout { grid-template-columns: 1fr; } }
+    .panel {
+      background: #fff; border-radius: 12px; padding: 20px 22px;
+      box-shadow: 0 4px 20px rgba(30,41,59,0.08);
+    }
+    .section-title {
+      font-size: 12px; font-weight: 700; color: #004098; text-transform: uppercase;
+      letter-spacing: 1px; margin: 0 0 12px 0; padding-bottom: 6px; border-bottom: 1px solid #eef2f6;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .field input, .field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 13.5px; font-family: inherit; transition: border-color 0.15s;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: #004098; box-shadow: 0 0 0 3px rgba(0,64,152,0.1); }
+    .field textarea { resize: vertical; min-height: 62px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .preset-btn {
+      font-size: 11.5px; padding: 4px 9px; border-radius: 6px; border: 1px solid #d7e2f1;
+      background: #f5f8fd; color: #004098; cursor: pointer;
+    }
+    .preset-btn:hover { background: #e6effb; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary {
+      width: 100%; padding: 13px 16px; border: none; border-radius: 9px;
+      background: linear-gradient(135deg, #004098, #0b57c2); color: #fff;
+      font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(0,64,152,0.28); transition: transform 0.1s;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+    .btn-sec {
+      padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+      background: #fff; color: #334155; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .btn-sec:hover { background: #f8fafc; border-color: #94a3b8; }
+    .toast {
+      margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.5;
+      background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; display: none;
+    }
+    .warn {
+      margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 12px; line-height: 1.55;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; overflow-wrap: anywhere;
+    }
+    .warn code, .steps code { overflow-wrap: anywhere; word-break: break-all; background: rgba(0,0,0,0.05); padding: 1px 4px; border-radius: 3px; }
+    .steps {
+      margin-top: 14px; padding: 11px 13px; border-radius: 8px; background: #f8fafc;
+      font-size: 12px; line-height: 1.7; color: #475569;
+    }
+    .steps b { color: #0f172a; }
+    .preview-wrap {
+      background: #f5efe6; border-radius: 12px; padding: 16px;
+      box-shadow: 0 4px 20px rgba(30,41,59,0.08); overflow-x: auto;
+    }
+    .preview-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 12.5px; color: #64748b; padding: 0 4px;
+    }
+    .subject-pill {
+      background: #fff; padding: 4px 10px; border-radius: 6px; border: 1px solid #e2d9c8;
+      color: #1e293b; font-weight: 600; font-size: 12.5px;
+    }
+    details { margin-top: 14px; border-top: 1px solid #eef2f6; padding-top: 10px; }
+    summary { font-size: 12px; font-weight: 600; color: #64748b; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>
+      <h1>🎄 Veriquality 2026 圣诞贺卡 · 团队一键发件助手</h1>
+      <div class="sub">矢量超清排版 + 圣诞老人 QC 流水线动图 · 填好客户名一键复制到 Gmail / Outlook 即可发送</div>
+    </div>
+    <div class="badge">单屏免翻页 · 全团队通用</div>
+  </div>
+
+  <div class="layout">
+    <!-- Left Controls -->
+    <div class="panel">
+      <div class="section-title">1. 客户信息（每位客户只需改这里）</div>
+      <div class="row2">
+        <div class="field">
+          <label>客户名 (First Name)</label>
+          <input id="firstName" value="Sarah" placeholder="例如 Sarah">
+        </div>
+        <div class="field">
+          <label>客户公司 (Company)</label>
+          <input id="company" value="Northwind Home Goods" placeholder="例如 ABC Imports">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>专属一句话（选填，留空自动隐藏）</label>
+        <textarea id="personalLine" placeholder="写一句和这位客户今年合作的具体细节...">Working alongside you on the Q4 shipments from Ningbo was a real highlight of our year.</textarea>
+        <div class="presets">
+          <button type="button" class="preset-btn" onclick="setPreset('Working alongside you on your Q4 shipments was a real highlight of our year.')">Q4 出货顺畅</button>
+          <button type="button" class="preset-btn" onclick="setPreset('It has been a real pleasure supporting your team across every inspection this year.')">通用老客户</button>
+          <button type="button" class="preset-btn" onclick="setPreset('We truly appreciate your continued partnership and look forward to supporting even more shipments together next year.')">感谢长期合作</button>
+          <button type="button" class="preset-btn" onclick="setPreset('')">清空不写</button>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:16px;">2. 发件人信息（自动记住，同事只需改一次）</div>
+      <div class="row2">
+        <div class="field">
+          <label>你的英文名</label>
+          <input id="senderName" value="Dave Zeng">
+        </div>
+        <div class="field">
+          <label>你的职位</label>
+          <input id="senderTitle" value="Senior Account Manager">
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="copyRichEmail()">📋 一键复制整封邮件（去邮箱直接粘贴）</button>
+      <div class="btn-row">
+        <button type="button" class="btn-sec" onclick="copySubject()">📌 复制邮件标题</button>
+        <button type="button" class="btn-sec" onclick="downloadHtml()">💾 导出 HTML 文件</button>
+      </div>
+
+      <div id="toast" class="toast"></div>
+
+      <div id="localWarn" class="warn">
+        <b>📢 团队发件前必看（只需管理员做一次）：</b><br>
+        当前右侧动图是<b>本地预览模式</b>。请先将 <code>veriquality_xmas2026_santa_panel.gif</code> 上传到官网（如 <code>https://veriquality.net/images/xmas2026_santa.gif</code>），在下方「图片公网链接设置」填入一次，同事复制粘贴发给客户时动图才能正常显示。
+      </div>
+
+      <details>
+        <summary>⚙️ 图片公网链接设置（管理员上传后填一次即可）</summary>
+        <div class="field" style="margin-top:10px;">
+          <label>右侧动图公网 URL（留空则用本地 GIF 预览）</label>
+          <input id="gifUrl" placeholder="https://veriquality.net/images/xmas2026_santa.gif" value="">
+        </div>
+        <div class="field">
+          <label>官网 Logo URL（已直接指向官网原图）</label>
+          <input id="logoUrl" value="https://veriquality.net/images/logo.png">
+        </div>
+      </details>
+
+      <div class="steps">
+        <b>同事 3 步发件指南：</b><br>
+        ① 填入客户名、公司名（和自己的名字/职位）<br>
+        ② 点上方蓝色按钮<b>「一键复制整封邮件」</b><br>
+        ③ 打开 Gmail / Outlook 新建邮件，标题填 <code>Season's greetings from Veriquality</code>，正文按 <b>Cmd+V（或 Ctrl+V）</b> 粘贴即发送！
+      </div>
+    </div>
+
+    <!-- Right Live Preview -->
+    <div class="preview-wrap">
+      <div class="preview-header">
+        <span>实时预览（客户打开一屏看完，字体 100% 矢量超清）</span>
+        <span class="subject-pill">标题：Season's greetings from Veriquality</span>
+      </div>
+      <div id="previewMount"></div>
+    </div>
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+// Auto-detect hosted HTTPS origin (e.g. Cloudflare Pages / GitHub Pages) so zero config is needed!
+const IS_HOSTED = location.protocol === 'https:' || location.protocol === 'http:';
+const BASE_URL = IS_HOSTED ? (location.origin + location.pathname.replace(/\/[^\/]*$/, '')) : '';
+
+// Restore colleague's saved sender profile & hosted GIF URL
+window.addEventListener('DOMContentLoaded', () => {
+  if (IS_HOSTED) {
+    $('gifUrl').value = BASE_URL + '/veriquality_xmas2026_santa_panel.gif';
+    $('logoUrl').value = BASE_URL + '/logo.png';
+  }
+  ['senderName', 'senderTitle', 'gifUrl', 'logoUrl'].forEach(k => {
+    const v = localStorage.getItem('vq_xmas_' + k);
+    if (v !== null && (v !== '' || !IS_HOSTED)) $(k).value = v;
+  });
+  ['firstName', 'company', 'personalLine', 'senderName', 'senderTitle', 'gifUrl', 'logoUrl'].forEach(k => {
+    $(k).addEventListener('input', () => {
+      if (['senderName', 'senderTitle', 'gifUrl', 'logoUrl'].includes(k)) {
+        localStorage.setItem('vq_xmas_' + k, $(k).value.trim());
+      }
+      render();
+    });
+  });
+  render();
+});
+
+function esc(s) {
+  return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function setPreset(txt) {
+  $('personalLine').value = txt;
+  render();
+}
+
+function buildInnerCard(forCopy) {
+  const fn = esc($('firstName').value.trim() || 'there');
+  const co = esc($('company').value.trim() || 'your company');
+  const pl = esc($('personalLine').value.trim());
+  const sn = esc($('senderName').value.trim() || 'Dave Zeng');
+  const st = esc($('senderTitle').value.trim() || 'Senior Account Manager');
+  const hostedGif = $('gifUrl').value.trim();
+  const gifSrc = hostedGif || 'veriquality_xmas2026_santa_panel.gif';
+  // For local preview, use local logo.png if offline, fallback cleanly; for copy, use public https logo URL!
+  const logoSrc = forCopy
+    ? ($('logoUrl').value.trim() || 'https://veriquality.net/images/logo.png')
+    : 'logo.png';
+  const plHtml = pl ? ' ' + pl : '';
+
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f5efe6;">
+  <tr>
+    <td align="center" style="padding:14px 10px;">
+      <table role="presentation" class="container" width="700" cellpadding="0" cellspacing="0" border="0" style="width:700px; max-width:700px; background-color:#fffdf9; box-shadow:0 8px 30px rgba(120,85,40,0.10);">
+        <tr>
+          <td style="padding:0; background-color:#f2ebe0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f2ebe0;">
+              <tr>
+                <td class="hero-col hero-left" width="304" align="center" valign="middle" style="width:304px; background-color:#f2ebe0; padding:10px 14px 10px 18px;">
+                  <p style="margin:0 0 7px 0; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:10px; font-weight:600; letter-spacing:3.2px; text-transform:uppercase; color:#8a6424;">Season&rsquo;s Greetings</p>
+                  <p style="margin:0 0 11px 0; font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif; font-size:32px; line-height:36px; font-weight:600; color:#961720; letter-spacing:-0.3px; white-space:nowrap;">Merry Christmas</p>
+                  <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 12px auto;">
+                    <tr>
+                      <td style="width:44px;"><div style="height:1px; line-height:1px; font-size:0; background-color:#b89450;">&nbsp;</div></td>
+                      <td style="padding:0 8px; font-family:Georgia,serif; font-size:11px; line-height:11px; color:#b89450;">&#10022;</td>
+                      <td style="width:44px;"><div style="height:1px; line-height:1px; font-size:0; background-color:#b89450;">&nbsp;</div></td>
+                    </tr>
+                  </table>
+                  <p style="margin:0 0 12px 0; font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif; font-size:16.5px; line-height:23px; font-style:italic; font-weight:600; color:#102a4e;">Santa makes the list.<br>We inspect every gift.</p>
+                  <p style="margin:0 0 20px 0; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:9px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#8a6424; white-space:nowrap;">&amp; A Prosperous, Worry-Free 2027</p>
+                  <img src="${esc(logoSrc)}" width="136" height="34" alt="Veriquality" style="display:block; margin:0 auto 6px auto; width:136px; height:auto; border:0; outline:none;">
+                  <p style="margin:0; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:8.5px; font-weight:600; letter-spacing:2.6px; text-transform:uppercase; color:#8a6424;">veriquality.net</p>
+                </td>
+                <td class="hero-col" width="396" align="right" valign="middle" style="width:396px; padding:0; background-color:#f2ebe0;">
+                  <img class="hero-img" src="${esc(gifSrc)}" width="396" height="317" alt="Santa's Quality Control Inspection Line — QC Passed" style="display:block; width:396px; max-width:100%; height:auto; border:0; outline:none; text-decoration:none;">
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr><td style="height:2px; line-height:2px; font-size:0; background-color:#b08a44;">&nbsp;</td></tr>
+        <tr>
+          <td class="px" style="padding:20px 44px 14px 44px; font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif; font-size:16.5px; line-height:25px; color:#232a35;">
+            <p style="margin:0 0 10px 0; font-style:italic; font-weight:600; font-size:18px; color:#004098;">Dear ${fn},</p>
+            <p style="margin:0 0 10px 0;">Thank you and the team at <strong style="color:#004098; font-weight:600;">${co}</strong> for trusting Veriquality with your quality control throughout 2026.${plHtml}</p>
+            <p style="margin:0;">Wishing you a joyful Christmas, well-deserved rest with loved ones, and a healthy, prosperous 2027.</p>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" style="padding:6px 44px 16px 44px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e9e0d0;">
+              <tr>
+                <td style="padding-top:12px; vertical-align:baseline;">
+                  <span style="font-family:Baskerville,'Baskerville Old Face',Georgia,serif; font-style:italic; font-size:15.5px; color:#4b515c;">With warmest wishes,&nbsp;</span>
+                  <span style="font-family:Baskerville,'Baskerville Old Face',Georgia,serif; font-size:17px; font-weight:600; color:#004098;">${sn}</span>
+                  <span style="font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:10.5px; font-weight:600; letter-spacing:1.6px; text-transform:uppercase; color:#8a6424;">&nbsp;&middot;&nbsp;${st}</span>
+                </td>
+                <td class="sig-right" align="right" style="padding-top:12px; vertical-align:baseline; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif; font-size:11px; letter-spacing:0.3px; color:#7c7260;">On hand throughout the holidays</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="background-color:#004098; padding:11px 28px; font-family:'Avenir Next','Helvetica Neue',Arial,sans-serif;">
+            <span style="font-size:10.5px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#e2cda0;">Veriquality Inspection Service</span>
+            <span style="color:#7da0cf; font-size:12px;">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>
+            <a href="https://veriquality.net" style="font-size:12px; font-weight:500; letter-spacing:0.5px; color:#ffffff; text-decoration:none; border-bottom:1px solid #c7a45e;">veriquality.net</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+}
+
+function buildPlainText() {
+  const fn = $('firstName').value.trim() || 'there';
+  const co = $('company').value.trim() || 'your company';
+  const pl = $('personalLine').value.trim();
+  const sn = $('senderName').value.trim() || 'Dave Zeng';
+  const st = $('senderTitle').value.trim() || 'Senior Account Manager';
+  return `Dear ${fn},\n\nThank you and the team at ${co} for trusting Veriquality with your quality control throughout 2026.${pl ? ' ' + pl : ''}\n\nWishing you a joyful Christmas, well-deserved rest with loved ones, and a healthy, prosperous 2027.\n\nWith warmest wishes,\n${sn} · ${st}\nVeriquality Inspection Service · https://veriquality.net`;
+}
+
+function render() {
+  $('previewMount').innerHTML = buildInnerCard(false);
+  $('localWarn').style.display = $('gifUrl').value.trim().startsWith('http') ? 'none' : 'block';
+}
+
+function showToast(msg) {
+  const el = $('toast');
+  el.innerHTML = msg;
+  el.style.display = 'block';
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { el.style.display = 'none'; }, 5500);
+}
+
+async function copyRichEmail() {
+  const html = buildInnerCard(true);
+  const text = buildPlainText();
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' })
+        })
+      ]);
+      showToast('✅ <b>已复制整封邮件！</b><br>现在打开 Gmail / Outlook 新建邮件，按 <b>Cmd+V</b>（Windows 按 <b>Ctrl+V</b>）粘贴即可发送。');
+      return;
+    }
+  } catch (e) {}
+  // Fallback rich selection copy (works in file:// Safari & older browsers)
+  const tmp = document.createElement('div');
+  tmp.style.position = 'fixed'; tmp.style.left = '-9999px';
+  tmp.innerHTML = html;
+  document.body.appendChild(tmp);
+  const range = document.createRange();
+  range.selectNodeContents(tmp);
+  const sel = window.getSelection();
+  sel.removeAllRanges(); sel.addRange(range);
+  document.execCommand('copy');
+  sel.removeAllRanges();
+  document.body.removeChild(tmp);
+  showToast('✅ <b>已复制整封邮件！</b><br>现在打开 Gmail / Outlook 新建邮件，按 <b>Cmd+V</b>（Windows 按 <b>Ctrl+V</b>）粘贴即可发送。');
+}
+
+function copySubject() {
+  const subj = "Season's greetings from Veriquality";
+  if (navigator.clipboard) navigator.clipboard.writeText(subj).catch(() => {});
+  showToast('✅ 邮件标题已复制：<b>' + subj + '</b>');
+}
+
+function downloadHtml() {
+  const full = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Season's greetings from Veriquality</title></head><body style="margin:0;padding:0;background:#f5efe6;">${buildInnerCard(true)}</body></html>`;
+  const a = document.createElement('a');
+  const fn = ($('firstName').value.trim() || 'client').replace(/[^a-zA-Z0-9_-]/g, '_');
+  a.href = URL.createObjectURL(new Blob([full], { type: 'text/html' }));
+  a.download = `Veriquality_Christmas_2026_${fn}.html`;
+  a.click();
+  showToast('✅ 已导出 HTML 文件！');
+}
+</script>
+</body>
+</html>
