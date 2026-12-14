@@ -111,7 +111,7 @@
   <div class="topbar">
     <div>
       <h1>🎄 Veriquality 2026 圣诞贺卡 · 团队一键发件助手</h1>
-      <div class="sub">全宽大片三幕剧情动图（验雪橇 → PASS → 起飞）+ 支持老客户 / 潜在客户智能切换话术</div>
+      <div class="sub">3 款大片自由切换（驻厂验货监柜铅封 / 雪夜验雪橇 / 质检流水线）+ 老客户 / 潜在客户智能切换话术</div>
     </div>
     <div class="badge">单屏免翻页 · 全团队通用</div>
   </div>
@@ -121,8 +121,8 @@
       <div class="section-title">1. 选择贺卡款式（3 款大片自由切换）</div>
       <div class="style-grid">
         <button type="button" id="btnOnsite" class="style-btn active" onclick="selectStyle('onsite')">
-          <span class="st-title">🎅 圣诞老人驻厂验货 → 送礼出发</span>
-          <span class="st-desc">新款 · 穿VQ马甲</span>
+          <span class="st-title">🎅 驻厂验货 → 监柜铅封发货</span>
+          <span class="st-desc">PSI + CLS 圣诞树礼盒</span>
         </button>
         <button type="button" id="btnStory" class="style-btn" onclick="selectStyle('story')">
           <span class="st-title">🛷 雪夜验雪橇 → PASS → 起飞</span>
@@ -305,9 +305,9 @@ function buildInnerCard(forCopy) {
   if (currentStyle === 'onsite' || currentStyle === 'story') {
     const isOnsite = currentStyle === 'onsite';
     const gifFile = isOnsite ? 'veriquality_xmas2026_onsite.gif' : 'veriquality_xmas2026_story.gif';
-    const gifSrc = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/' + gifFile) : gifFile;
+    const gifSrc = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/' + gifFile + (isOnsite ? '?v=2' : '')) : gifFile;
     const altTxt = isOnsite
-      ? 'Santa On-Site QC Inspector at Veriquality -> Shift Complete -> Off to Deliver Your Gifts!'
+      ? 'Santa On-Site QC Inspector at Veriquality -> Container Loading Supervision & Seal -> Christmas Trees & Gifts Shipped!'
       : 'Santa Inspecting the Sleigh -> Pre-Sleigh Inspection Passed -> Cleared for Takeoff! Merry Christmas from Veriquality';
     const ribbonLine = isOnsite
       ? 'On-site for quality. On time for Christmas. Wishing you a flawless 2027!'
