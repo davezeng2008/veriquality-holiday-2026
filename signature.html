@@ -405,12 +405,12 @@
 
       <div class="field">
         <label>服务区域 / 资历说明（选填，留空隐藏）</label>
-        <input id="empLoc" type="text" value="Independent QC Since 2010 · China · Vietnam · India" placeholder="e.g. Independent QC Since 2010 · Asia-Wide Coverage" oninput="render()">
+        <input id="empLoc" type="text" value="Since 2010 · China · Vietnam · India · Thailand · Malaysia · Across Asia" placeholder="e.g. Since 2010 · China · Vietnam · India · Across Asia" oninput="render()">
       </div>
 
       <div class="field">
-        <label>公司官方标语（无横幅图时显示在底部文字条）</label>
-        <input id="empServices" type="text" value="Quality Valued, Confidence Delivered. · PSI · CLS · Factory Audits" oninput="render()">
+        <label>公司官方标语与服务（无横幅图时显示在底部文字条）</label>
+        <input id="empServices" type="text" value="Quality Valued, Confidence Delivered. · Inspection Service · Factory Audit · Lab Test" oninput="render()">
       </div>
 
       <div class="toggle-row">
@@ -515,17 +515,17 @@ function setBgMode(mode) {
 function saveFields() {
   const keys = ['empName','empTitle','empEmail','empPhone','empWechat','empWeb','empLoc','empServices'];
   try {
-    keys.forEach(k => localStorage.setItem('vq_sig_v2_' + k, $(k).value));
+    keys.forEach(k => localStorage.setItem('vq_sig_v3_' + k, $(k).value));
   } catch (e) {}
 }
 
 function buildBannerRow(forCopy, web, colspan) {
   if (currentBanner === 'none') return '';
   const file = currentBanner === 'port' ? 'vq_sig_banner_port.jpg' : 'vq_sig_banner_qc.jpg';
-  const src = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/' + file + '?v=2') : file;
+  const src = (forCopy || IS_HOSTED) ? (PUBLIC_BASE + '/' + file + '?v=3') : file;
   const alt = currentBanner === 'port'
-    ? 'Veriquality Inspection Service Since 2010 — Quality Valued, Confidence Delivered.'
-    : 'Veriquality Independent QC Since 2010 — Quality Valued, Confidence Delivered.';
+    ? 'Veriquality Since 2010 — Quality Valued, Confidence Delivered. Inspection, Factory Audit & Lab Test Across Asia'
+    : 'Veriquality Asia-Wide QC Since 2010 — Quality Valued, Confidence Delivered. Inspection Service, Factory Audit & Lab Test';
   const cs = colspan > 1 ? ` colspan="${colspan}"` : '';
   return `
   <tr>
@@ -806,7 +806,7 @@ function downloadHtml() {
     const bn = localStorage.getItem('vq_sig_banner_v1');
     if (bn && ['qc','port','none'].includes(bn)) currentBanner = bn;
     ['empName','empTitle','empEmail','empPhone','empWechat','empWeb','empLoc','empServices'].forEach(k => {
-      const v = localStorage.getItem('vq_sig_v2_' + k);
+      const v = localStorage.getItem('vq_sig_v3_' + k);
       if (v !== null) $(k).value = v;
     });
   } catch (e) {}
